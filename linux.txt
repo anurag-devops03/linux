@@ -1,0 +1,537 @@
+===============================
+LINUX NOTES – DEVOPS PRACTICE
+Author: Anurag
+===============================
+
+
+--------------------------------
+1. WHAT IS LINUX
+--------------------------------
+
+Linux is an open-source operating system used to manage computer hardware and software.
+
+Examples of operating systems:
+Windows
+MacOS
+Linux
+
+Linux is widely used in servers, cloud infrastructure, and DevOps environments.
+
+Most cloud servers run Linux distributions like:
+Ubuntu
+CentOS
+Amazon Linux
+
+Example real-world usage:
+When you launch an EC2 instance in AWS, you are usually working with a Linux server.
+
+
+--------------------------------
+2. LINUX FILE SYSTEM STRUCTURE
+--------------------------------
+
+Linux has a hierarchical directory structure.
+
+Root directory:
+/
+
+Important directories:
+
+/home       -> user files
+/etc        -> configuration files
+/var        -> logs and variable files
+/bin        -> basic commands
+/usr        -> user programs
+/tmp        -> temporary files
+/root       -> root user home directory
+
+Example:
+
+/
+|-- home
+|-- etc
+|-- var
+|-- usr
+|-- bin
+|-- tmp
+
+
+--------------------------------
+3. BASIC LINUX COMMANDS
+--------------------------------
+
+pwd
+Print working directory.
+
+Example:
+pwd
+
+Output:
+/home/anurag
+
+
+ls
+List files and directories.
+
+Example:
+ls
+
+
+ls -l
+Shows detailed information.
+
+Example output:
+-rw-r--r-- 1 anurag anurag 0 Mar 5 file.txt
+
+
+ls -a
+Shows hidden files.
+
+
+clear
+Clears the terminal screen.
+
+
+--------------------------------
+4. DIRECTORY MANAGEMENT
+--------------------------------
+
+mkdir
+Create directory.
+
+Example:
+mkdir project
+
+
+mkdir -p
+Create nested directories.
+
+Example:
+mkdir -p server/logs server/config server/scripts
+
+
+cd
+Change directory.
+
+Example:
+cd project
+
+
+cd ..
+Move one directory up.
+
+
+cd ~
+Go to home directory.
+
+
+rmdir
+Remove empty directory.
+
+Example:
+rmdir test
+
+
+--------------------------------
+5. FILE MANAGEMENT
+--------------------------------
+
+touch
+Create empty file.
+
+Example:
+touch file.txt
+
+
+cp
+Copy files.
+
+Example:
+cp file.txt backup.txt
+
+
+mv
+Move or rename files.
+
+Example:
+mv file.txt newfile.txt
+
+
+rm
+Delete file.
+
+Example:
+rm file.txt
+
+
+rm -r
+Delete directory and contents.
+
+Example:
+rm -r folder
+
+
+--------------------------------
+6. FILE PERMISSIONS
+--------------------------------
+
+Example:
+
+-rw-r--r-- 1 anurag anurag 0 Mar 5 file.txt
+
+
+Breakdown:
+
+-
+File type
+
+rw-
+Owner permissions
+
+r--
+Group permissions
+
+r--
+Others permissions
+
+
+Permission meanings:
+
+r = read
+w = write
+x = execute
+
+
+--------------------------------
+7. CHMOD (CHANGE PERMISSIONS)
+--------------------------------
+
+chmod changes file permissions.
+
+Example:
+
+chmod 755 script.sh
+
+
+Permission numbers:
+
+7 = read + write + execute
+6 = read + write
+5 = read + execute
+4 = read
+
+
+Example:
+
+chmod 644 file.txt
+
+
+--------------------------------
+8. CHOWN (CHANGE OWNERSHIP)
+--------------------------------
+
+Change owner of file.
+
+Example:
+
+sudo chown ubuntu:ubuntu app
+
+This sets:
+
+Owner -> ubuntu
+Group -> ubuntu
+
+
+--------------------------------
+9. PROCESS MANAGEMENT
+--------------------------------
+
+A process is a running program.
+
+Examples:
+nginx
+python
+mysql
+
+
+ps
+Shows running processes.
+
+Example:
+
+ps aux
+
+
+top
+Shows real-time CPU and memory usage.
+
+
+Example usage:
+
+top
+
+
+htop
+Improved version of top.
+
+
+--------------------------------
+10. KILLING PROCESSES
+--------------------------------
+
+Sometimes a process consumes too much CPU.
+
+Example:
+
+python script using 95% CPU
+
+Find process:
+
+ps aux | grep python
+
+Example output:
+
+anurag 2456 95% python script.py
+
+
+Kill process:
+
+kill 2456
+
+
+Force kill:
+
+kill -9 2456
+
+
+--------------------------------
+11. SERVICES IN LINUX
+--------------------------------
+
+Services are background programs.
+
+Examples:
+ssh
+cron
+nginx
+docker
+
+
+Check running services:
+
+systemctl list-units --type=service
+
+
+Check SSH service:
+
+systemctl status ssh
+
+
+Restart service:
+
+sudo systemctl restart ssh
+
+
+--------------------------------
+12. SYMBOLIC LINKS
+--------------------------------
+
+Symbolic links are shortcuts to files.
+
+Example:
+
+ln -s /path/to/original /path/to/link
+
+
+Example:
+
+ln -s /var/www/app ~/app
+
+
+Now ~/app points to /var/www/app.
+
+
+--------------------------------
+13. TMUX (SESSION MANAGEMENT)
+--------------------------------
+
+tmux keeps processes running even if SSH disconnects.
+
+Install tmux:
+
+sudo apt install tmux
+
+
+Start tmux session:
+
+tmux
+
+
+Detach session:
+
+Ctrl + B
+then press D
+
+
+List sessions:
+
+tmux ls
+
+
+Reconnect session:
+
+tmux attach
+
+
+--------------------------------
+14. CRON JOBS (TASK SCHEDULING)
+--------------------------------
+
+Cron runs tasks automatically at scheduled times.
+
+Edit cron jobs:
+
+crontab -e
+
+
+Cron format:
+
+* * * * * command
+
+
+Fields:
+
+minute
+hour
+day of month
+month
+day of week
+
+
+Example:
+
+Run backup every day at 3 AM:
+
+0 3 * * * backup.sh
+
+
+Check cron jobs:
+
+crontab -l
+
+
+--------------------------------
+15. GIT INTRODUCTION
+--------------------------------
+
+Git is a version control system used to track code changes.
+
+Git allows teams to collaborate on projects.
+
+GitHub is an online platform to host Git repositories.
+
+
+--------------------------------
+16. GIT BASIC WORKFLOW
+--------------------------------
+
+Initialize repository:
+
+git init
+
+
+Add files:
+
+git add .
+
+
+Commit files:
+
+git commit -m "Initial commit"
+
+
+Push to GitHub:
+
+git push origin main
+
+
+--------------------------------
+17. GIT BRANCHING
+--------------------------------
+
+Branches allow safe experimentation.
+
+Create branch:
+
+git checkout -b feature/new-script
+
+
+Merge branch:
+
+git checkout main
+git merge feature/new-script
+
+
+Delete branch:
+
+git branch -d feature/new-script
+
+
+--------------------------------
+18. GIT STASH
+--------------------------------
+
+Temporarily save uncommitted changes.
+
+Example:
+
+git stash
+
+
+View stashes:
+
+git stash list
+
+
+Restore changes:
+
+git stash pop
+
+
+--------------------------------
+19. .GITIGNORE
+--------------------------------
+
+.gitignore prevents sensitive files from being pushed to GitHub.
+
+Example:
+
+*.log
+.env
+node_modules/
+
+
+This prevents secrets like passwords from being uploaded.
+
+
+--------------------------------
+20. REAL DEVOPS WORKFLOW
+--------------------------------
+
+Developer writes code
+Commit changes
+Push to GitHub
+CI/CD pipeline runs
+Application deployed to server
+
+Common DevOps tools:
+Docker
+Kubernetes
+Terraform
+Jenkins
+AWS
+
+
+--------------------------------
+END OF LINUX NOTES
+--------------------------------
